@@ -10,12 +10,31 @@ const extensions = new Map([
   [".css", "css"],
 ]);
 
+const nonDockerExtensions = new Set([
+  ".md",
+  ".markdown",
+  ".mdx",
+  ".txt",
+  ".rst",
+  ".adoc",
+  ".asciidoc",
+  ".json",
+  ".csv",
+  ".xml",
+  ".html",
+  ".htm",
+  ".dockerignore",
+]);
+
 export function languageFor(file) {
   const base = path.basename(file);
-  if (/^(?:Dockerfile|Containerfile)(?:\..+)?$/u.test(base) && !base.endsWith(".dockerignore"))
-    return "docker";
+  const extension = path.extname(base).toLowerCase();
+  const language = extensions.get(extension);
+  if (language) return language;
+  if (nonDockerExtensions.has(extension)) return undefined;
+  if (/^(?:Dockerfile|Containerfile)(?:\..+)?$/u.test(base)) return "docker";
   if (/^.+\.(?:Dockerfile|Containerfile)$/u.test(base)) return "docker";
-  return extensions.get(path.extname(file).toLowerCase());
+  return undefined;
 }
 
 function shebang(comment, language, line, raw) {

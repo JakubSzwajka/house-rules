@@ -44,11 +44,11 @@ The rule sets `meta.docs.url` to its row on the rules page, `https://stack.kubas
 | Shell | `.sh`, `.bash` |
 | Python | `.py` |
 | YAML | `.yml`, `.yaml`, including `.github` workflows |
-| Docker | `Dockerfile`, `Dockerfile.*`, `*.Dockerfile`, `Containerfile`, `Containerfile.*`, `*.Containerfile`, excluding names ending in `.dockerignore` |
+| Docker | `Dockerfile`, `Dockerfile.*`, `*.Dockerfile`, `Containerfile`, `Containerfile.*`, `*.Containerfile`, unless the final extension selects another supported language or a documentation/data format |
 | TOML | `.toml` |
 | CSS | `.css` |
 
-Extensions are case-insensitive. Docker and Containerfile names are case-sensitive. Markdown prose and unsupported languages are out of scope.
+Extensions are case-insensitive. Docker and Containerfile names are case-sensitive. Supported language extensions take precedence: `Dockerfile.yml` is YAML and `Dockerfile.sh` is shell. Final extensions `.md`, `.markdown`, `.mdx`, `.txt`, `.rst`, `.adoc`, `.asciidoc`, `.json`, `.csv`, `.xml`, `.html`, `.htm` and `.dockerignore` are not Docker variants. Other suffixes, such as `.dev`, `.prod`, `.alpine` and `.ci`, remain Docker variants. Markdown prose and unsupported languages are out of scope.
 
 A retained comment occupies one physical line beside code. A standalone comment must directly precede code at the same indentation, after the first code line. Headers, detached comments and adjacent standalone groups fail. CSS comment-only lines are not code. A single CSS comment before or after code on its own line is inline. Multiple CSS comments on one physical line fail. Every multiline CSS comment fails, including tool controls and legal markers.
 
