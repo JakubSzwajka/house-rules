@@ -1,6 +1,6 @@
 # @house-rules/rules
 
-This is the installable home of the house rules and tool presets for workspaces whose apps build on Alchemy Domain. Consumers keep project values, stack-only files such as CI/environment/hooks, prose and wiring tests. They do not copy presets. Version 0.22.0.
+This is the installable home of the house rules and tool presets for workspaces whose apps build on Alchemy Domain. Consumers keep project values, stack-only files such as CI/environment/hooks, prose and wiring tests. They do not copy presets. Version 0.22.1.
 
 ## Presets
 

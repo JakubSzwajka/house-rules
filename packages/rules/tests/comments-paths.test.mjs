@@ -23,7 +23,7 @@ for (const file of [
   });
 }
 
-for (const file of ["notes.md", "Dockerfile.dockerignore"]) {
+for (const file of ["notes.md", "Dockerfile.md", "Containerfile.rst", "Dockerfile.dockerignore"]) {
   test(`CLI rejects explicit unsupported ${file}`, () => {
     withWorkspace((cwd) => {
       writeFileSync(path.join(cwd, file), "# not a supported language\n");
@@ -33,6 +33,25 @@ for (const file of ["notes.md", "Dockerfile.dockerignore"]) {
     });
   });
 }
+
+test("default git selection skips Docker-named docs, tracked or untracked", () => {
+  withWorkspace((cwd) => {
+    spawnSync("git", ["init", "-q"], { cwd });
+    mkdirSync(path.join(cwd, "templates/ci"), { recursive: true });
+    for (const file of ["Dockerfile.md", "Containerfile.rst"]) {
+      writeFileSync(
+        path.join(cwd, "templates/ci", file),
+        "# Heading\n\n# Example\n\n```dockerfile\n# syntax=docker/dockerfile:1\nFROM alpine\n```\n",
+      );
+    }
+    spawnSync("git", ["add", "templates/ci/Dockerfile.md"], { cwd });
+    writeFileSync(path.join(cwd, "Dockerfile.dev"), "FROM alpine\n");
+    const result = invoke(cwd);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stderr, "");
+    assert.match(result.stdout, /1 file\(s\) checked/u);
+  });
+});
 
 test("default git selection checks non-ignored untracked files", () => {
   withWorkspace((cwd) => {

@@ -1,6 +1,6 @@
 # @house-rules/rules
 
-House rules and presets for TypeScript workspaces whose apps build on Alchemy Domain. Version 0.22.0. Install every dependency at an exact version. This package ships checked-in JavaScript with no build step.
+House rules and presets for TypeScript workspaces whose apps build on Alchemy Domain. Version 0.22.1. Install every dependency at an exact version. This package ships checked-in JavaScript with no build step.
 
 ## Install and enable
 
@@ -112,6 +112,7 @@ For an approved upgrade, review the rule diff, update exact pins and the lockfil
 
 Historical changes, not alternate configuration paths:
 
+- 0.22.1 keeps Docker-named documentation and data files out of Docker comment checks. Supported language extensions take precedence over Docker variants.
 - 0.22.0 adds house-rules-comments for supported non-JS config and infrastructure files.
 - 0.21.0 removes the checks for the retired kits; see Upgrade notes.
 - 0.20.1 shares disk-parsed import graphs and workspace metadata across linted files. File and directory stat checks refresh changed sources and package lists in long-lived ESLint processes. The current file always uses ESLint's own AST and scopes. Lint rules and results are unchanged.
