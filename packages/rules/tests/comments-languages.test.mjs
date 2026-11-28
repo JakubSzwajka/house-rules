@@ -2,6 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { checkNonJsComments, languageFor } from "../src/non-js-comments.mjs";
 
+for (const file of ["dockerfile", ".Dockerfile"]) {
+  test(`${file} remains unsupported`, () => {
+    assert.equal(languageFor(file), undefined);
+    assert.deepEqual(checkNonJsComments(file, "# syntax=invalid prose\nFROM alpine\n"), []);
+  });
+}
+
 for (const name of ["Dockerfile", "Containerfile"]) {
   for (const suffix of [
     ".md",
@@ -10,9 +17,14 @@ for (const name of ["Dockerfile", "Containerfile"]) {
     ".txt",
     ".rst",
     ".adoc",
+    ".asciidoc",
     ".json",
+    ".csv",
+    ".xml",
     ".html",
+    ".htm",
     ".dockerignore",
+    ".DOCKERIGNORE",
     ".MD",
     ".dev.md",
   ]) {
@@ -27,8 +39,9 @@ for (const name of ["Dockerfile", "Containerfile"]) {
 
   for (const file of [
     name,
-    ...["dev", "prod", "alpine", "ci"].map((v) => `${name}.${v}`),
+    ...["dev", "prod", "alpine", "ci", "j2", "template", "dev.prod"].map((v) => `${name}.${v}`),
     `app.${name}`,
+    `.app.${name}`,
   ]) {
     test(`${file} keeps Docker comment rules`, () => {
       assert.equal(languageFor(file), "docker");

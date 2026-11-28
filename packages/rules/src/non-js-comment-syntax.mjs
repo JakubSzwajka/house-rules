@@ -10,13 +10,28 @@ const extensions = new Map([
   [".css", "css"],
 ]);
 
+const nonDockerExtensions = new Set([
+  ".md",
+  ".markdown",
+  ".mdx",
+  ".txt",
+  ".rst",
+  ".adoc",
+  ".asciidoc",
+  ".json",
+  ".csv",
+  ".xml",
+  ".html",
+  ".htm",
+  ".dockerignore",
+]);
+
 export function languageFor(file) {
   const base = path.basename(file);
   const extension = path.extname(base).toLowerCase();
   const language = extensions.get(extension);
   if (language) return language;
-  if (/^\.(?:md|markdown|mdx|txt|rst|adoc|json|html|dockerignore)$/u.test(extension))
-    return undefined;
+  if (nonDockerExtensions.has(extension)) return undefined;
   if (/^(?:Dockerfile|Containerfile)(?:\..+)?$/u.test(base)) return "docker";
   if (/^.+\.(?:Dockerfile|Containerfile)$/u.test(base)) return "docker";
   return undefined;
