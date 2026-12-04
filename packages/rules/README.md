@@ -29,13 +29,13 @@ Each rule id is a stable docs anchor. Change source, tests, docs and this table 
 | `design-no-raw-color-literal` | Raw colours in JS/TS strings | ESLint | `design()` | [design-no-raw-color-literal.md](docs/design-no-raw-color-literal.md) |
 | `design-no-unknown-token` | CSS custom properties without definitions | ESLint | `design()` | [design-no-unknown-token.md](docs/design-no-unknown-token.md) |
 | `design-scale-value` | CSS values off an allowed scale | ESLint | `design()` | [design-scale-value.md](docs/design-scale-value.md) |
-| `design-css-layers` | Styles outside allowed layers, restricted-layer violations and important | ESLint | `design()` | `docs/design-css-layers.md` |
-| `design-no-raw-element` | Raw JSX elements where a design-system component exists | ESLint | `shadcn()` | `docs/design-no-raw-element.md` |
-| `shadcn/*` (six rules from `@shadcn/lint`) | Restyling, palette colours, arbitrary values, inline styles, dynamic classes and unknown classes | ESLint | `shadcn()` | `docs/shadcn.md` |
+| `design-css-layers` | Styles outside allowed layers, restricted-layer violations and important | ESLint | `design()` | [design-css-layers.md](docs/design-css-layers.md) |
+| `design-no-raw-element` | Raw JSX elements where a design-system component exists | ESLint | `shadcn()` | [design-no-raw-element.md](docs/design-no-raw-element.md) |
+| `shadcn/*` (six rules from `@shadcn/lint`) | Restyling, palette colours, arbitrary values, inline styles, dynamic classes and unknown classes | ESLint | `shadcn()` | [shadcn.md](docs/shadcn.md) |
 | `esm-only-effect` | CommonJS loading in production app and Effect workspace-package src | ESLint | `configs.workspace` | [esm-only-effect.md](docs/esm-only-effect.md) |
 | `no-hand-rolled-surface` | Tool.make, Rpc.make and HttpApiEndpoint methods built by hand instead of a served Domain.Api | ESLint | `configs.workspace` | [no-hand-rolled-surface.md](docs/no-hand-rolled-surface.md) |
 | `no-hand-run-effect` | Effect.run* and ManagedRuntime.make in tests | ESLint | `configs.workspace` | [no-hand-run-effect.md](docs/no-hand-run-effect.md) |
-| `no-computed-import` | Computed production imports hiding edges from the layout checks | ESLint | `configs.workspace` | `docs/no-computed-import.md` |
+| `no-computed-import` | Computed production imports hiding edges from the layout checks | ESLint | `configs.workspace` | [no-computed-import.md](docs/no-computed-import.md) |
 | `testing-exports-only-in-tests` | Testing exports outside tests or testing-only code; path renames that drop Testing | ESLint | `configs.testing`, `configs.workspace` | [testing-exports-only-in-tests.md](docs/testing-exports-only-in-tests.md) |
 | `no-cycles` | Circular file imports | Dependency Cruiser | `layout({ scope })` | [dependency-cruiser.md](docs/dependency-cruiser.md) |
 | `packages-do-not-import-apps` | Packages importing apps | Dependency Cruiser | `layout({ scope })` | [dependency-cruiser.md](docs/dependency-cruiser.md) |
