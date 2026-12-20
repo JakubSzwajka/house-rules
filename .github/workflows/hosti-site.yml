@@ -1,0 +1,62 @@
+name: hosti-site
+
+# Builds the docs site for a Hosti share link, which serves a bundle under /v/<share-slug>/.
+# Runs only on pushes to this branch; nothing here deploys or publishes.
+on:
+  push:
+    branches: [hosti-site]
+
+permissions:
+  contents: read
+
+env:
+  SITE_BASE: /v/house-rules
+  ASTRO_TELEMETRY_DISABLED: "1"
+  TURBO_TELEMETRY_DISABLED: "1"
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile --ignore-scripts --filter "@house-rules/site..."
+      - name: Serve under the Hosti share path
+        run: |
+          sed -i 's|^  site: SITE_URL,$|  site: SITE_URL,\n  base: process.env["SITE_BASE"],|' site/astro.config.ts
+          grep -q 'base: process.env\["SITE_BASE"\]' site/astro.config.ts
+      - run: pnpm --filter @house-rules/site build
+      - name: Prefix root-absolute links that skip Astro's base
+        run: |
+          node --input-type=module -e '
+          import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+          import { join } from "node:path";
+          const base = process.env.SITE_BASE;
+          const skip = `(?!/|${base.slice(1)}/)`;
+          const attr = new RegExp(`((?:href|src)=["\x27])/${skip}`, "g");
+          const css = new RegExp(`(url\\(["\x27]?)/${skip}`, "g");
+          let changed = 0;
+          const walk = (dir) => {
+            for (const entry of readdirSync(dir, { withFileTypes: true })) {
+              const path = join(dir, entry.name);
+              if (entry.isDirectory()) { walk(path); continue; }
+              if (!/\.(html|css)$/.test(entry.name)) continue;
+              const before = readFileSync(path, "utf8");
+              const after = before.replace(attr, `$1${base}/`).replace(css, `$1${base}/`);
+              if (after !== before) { writeFileSync(path, after); changed += 1; }
+            }
+          };
+          walk("site/dist");
+          console.log(`rewrote ${changed} files`);
+          '
+      - run: tar -czf house-rules-site.tar.gz -C site/dist .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: house-rules-site
+          path: house-rules-site.tar.gz
+          retention-days: 3
